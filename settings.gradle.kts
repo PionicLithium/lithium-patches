@@ -1,4 +1,4 @@
-rootProject.name = "names-patches"
+rootProject.name = "lithium-patches"
 
 pluginManagement {
     repositories {
