@@ -1,3 +1,9 @@
+## [1.0.1](https://github.com/PionicLithium/lithium-patches/compare/v1.0.0...v1.0.1) (2026-12-07)
+
+### Bug Fixes
+
+* **meteofrance:** suppress startup app-open ad ([1f42aea](https://github.com/PionicLithium/lithium-patches/commit/1f42aea9659031252015c9af3bb6294ae7d64cea977a4e7058faf4dd06e86c9f))
+
 ## 1.0.0 (2026-12-07)
 
 ### Features
