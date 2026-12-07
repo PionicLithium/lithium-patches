@@ -46,7 +46,7 @@ To add another app:
 
 | App folder | Android package | Patch | Status |
 |---|---|---|---|
-| `apps/meteofrance` | `fr.meteo` | Skip selected full-screen Google Mobile Ads calls | Experimental; APK hook not verified |
+| `apps/meteofrance` | `fr.meteo` | Skip selected full-screen Google Mobile Ads calls | v8.8.0: Experimental; APK hook not verified |
 
 See [`apps/meteofrance/README.md`](apps/meteofrance/README.md) before applying it.
 
