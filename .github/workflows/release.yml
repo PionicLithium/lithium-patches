@@ -35,17 +35,17 @@ jobs:
         run: npm ci
         
       - name: Configure Morphe Gradle credentials
-      shell: bash
-      env:
-	      MORPHE_GPR_USER: ${{ secrets.MORPHE_GPR_USER }}
-	      MORPHE_GPR_KEY: ${{ secrets.MORPHE_GPR_KEY }}
-      run: |
-	      mkdir -p ~/.gradle
-	      {
-		      printf 'gpr.user=%s\n' "$MORPHE_GPR_USER"
-		      printf 'gpr.key=%s\n' "$MORPHE_GPR_KEY"
-	      } >> ~/.gradle/gradle.properties
-	      chmod 600 ~/.gradle/gradle.properties
+        shell: bash
+        env:
+  	      MORPHE_GPR_USER: ${{ secrets.MORPHE_GPR_USER }}
+  	      MORPHE_GPR_KEY: ${{ secrets.MORPHE_GPR_KEY }}
+        run: |
+  	      mkdir -p ~/.gradle
+  	      {
+  		      printf 'gpr.user=%s\n' "$MORPHE_GPR_USER"
+  		      printf 'gpr.key=%s\n' "$MORPHE_GPR_KEY"
+  	      } >> ~/.gradle/gradle.properties
+  	      chmod 600 ~/.gradle/gradle.properties
     
       - name: Semantic release
         id: release
