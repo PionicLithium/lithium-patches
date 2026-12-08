@@ -1,3 +1,9 @@
+## [1.1.0](https://github.com/PionicLithium/lithium-patches/compare/v1.0.1...v1.1.0) (2026-12-08)
+
+### Features
+
+* **meteofrance:** add pairip compatibility patch ([37dade0](https://github.com/PionicLithium/lithium-patches/commit/37dade03ad50e377eb25c8e754bbc6674ea83babc1e979f2644314767419509f))
+
 ## [1.0.1](https://github.com/PionicLithium/lithium-patches/compare/v1.0.0...v1.0.1) (2026-12-07)
 
 ### Bug Fixes
