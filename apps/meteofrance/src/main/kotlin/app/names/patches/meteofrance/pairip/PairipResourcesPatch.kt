@@ -7,9 +7,9 @@ internal val PairipResourcesPatch = patch(
     name = "PairIP Resources",
     description = "Removes the embedded PairIP VM bytecode asset " +
         "(assets/DJLXwDh8CFXk5Mgh).",
+    default = false,
 ) {
     execute {
-        // The global deleteResource() replaces the deprecated delete().
         deleteResource("assets/DJLXwDh8CFXk5Mgh")
     }
 }

@@ -7,9 +7,9 @@ import app.morphe.util.inputStreamFromBundledResource
 internal val NativeLibsPatch = patch(
     name = "PairIP Native Libraries",
     description = "Replaces libpairipcore.so with a no-op stub.",
+    default = false,
 ) {
     execute {
-        // The global resourceFile() replaces get(path, true).
         val pairipLib = resourceFile("lib/arm64-v8a/libpairipcore.so")
 
         val stubStream = inputStreamFromBundledResource("pairip", "libpairipcore_stub.so")

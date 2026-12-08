@@ -28,6 +28,7 @@ internal val BytecodePatch = patch(
     name = "PairIP Bytecode",
     description = "Bypasses the PairIP signature check, redirects the startup " +
         "launcher to a no-op hook, and neutralises the VM runner.",
+    default = false,
 ) {
     execute {
         SignatureCheckVerifyIntegrityFingerprint.method.addInstructions(
