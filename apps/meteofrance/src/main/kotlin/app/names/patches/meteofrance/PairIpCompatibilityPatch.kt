@@ -1,6 +1,8 @@
+/*
+ * Copyright (C) 2026 PionicLithium
+ * SPDX-License-Identifier: GPL-3.0-only
+ */
 
-    
-  
 package app.names.patches.meteofrance
 
 import app.morphe.patcher.Fingerprint
@@ -10,16 +12,25 @@ import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.bytecodePatch
 
 /**
- * PairIP's Java licence entry point used by Météo-France 8.8.0.
- *
- * This is a Java-layer-only patch. It does not modify libpairipcore.so and
- * does not claim to resolve a separate native integrity/virtual-machine failure.
+ * PairIP's Java-layer licence entry point.
+ * Calls out to Play, evaluates the verdict, and triggers the "not licensed" path.
  */
-private object PairIpCheckLicenseFingerprint : Fingerprint(
+internal object PairIpCheckLicenseFingerprint : Fingerprint(
     definingClass = "Lcom/pairip/licensecheck/LicenseClient;",
     name = "checkLicense",
     returnType = "V",
     parameters = listOf("Landroid/content/Context;"),
+)
+
+/**
+ * PairIP's content provider.  Constructed and started at process init and
+ * calls into the licence client before any Activity exists, so it must be
+ * neutralised as well.
+ */
+internal object PairIpLicenseContentProviderFingerprint : Fingerprint(
+    definingClass = "Lcom/pairip/licensecheck/LicenseContentProvider;",
+    name = "onCreate",
+    returnType = "Z",
 )
 
 private val METEO_FRANCE_COMPATIBILITY = Compatibility(
@@ -30,15 +41,27 @@ private val METEO_FRANCE_COMPATIBILITY = Compatibility(
 
 @Suppress("unused")
 val pairIpCompatibilityPatch = bytecodePatch(
-    name = "PairIP Compatibility",
-    description = "Météo-France 8.8.0 Java-layer PairIP compatibility patch.",
+    name = "PairIP Bypass",
+    description = "Neutralises the PairIP Java licence gate " +
+        "(LicenseClient.checkLicense + LicenseContentProvider.onCreate) so a " +
+        "re-signed Météo-France 8.8.0 build passes the Play licence check.",
 ) {
     compatibleWith(METEO_FRANCE_COMPATIBILITY)
 
     execute {
+        // 1. Make the licence check itself a no-op.
         PairIpCheckLicenseFingerprint.method.addInstructions(
             0,
             "return-void",
+        )
+
+        // 2. Prevent the content provider from ever scheduling the check.
+        PairIpLicenseContentProviderFingerprint.method.addInstructions(
+            0,
+            """
+                const/4 v0, 0x0
+                return v0
+            """.trimIndent(),
         )
     }
 }
