@@ -54,6 +54,8 @@ dependencies {
 
     // Android API level 26 is the minimum API the patches are compiled for.
     signature(libs.android.api.signature) { artifact { type = "signature" } }
+    
+    implementation("app.morphe:morphe-patches-library:2.3.3")
 }
 
 animalsniffer {

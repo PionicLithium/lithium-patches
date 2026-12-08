@@ -21,7 +21,23 @@ pluginManagement {
 }
 
 plugins {
-    id("app.morphe.patches") version "2.1.2"
+    id("app.morphe.patches") version "2.2.0"
+}
+
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven {
+            name = "GitHubPackages"
+            url = uri("https://maven.pkg.github.com/MorpheApp/registry")
+            credentials {
+                username = System.getenv("GITHUB_ACTOR")
+                password = System.getenv("GITHUB_TOKEN")
+            }
+        }
+        maven { url = uri("https://jitpack.io") }
+    }
 }
 
 configure<app.morphe.patches.gradle.SettingsExtension> {

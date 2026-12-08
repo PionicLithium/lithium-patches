@@ -1,7 +1,3 @@
-/*
- * SPDX-License-Identifier: GPL-3.0-only
- * Unofficial community patch. Not affiliated with Météo-France or MorpheApp.
- */
 package app.names.patches.meteofrance
 
 import app.morphe.patcher.Fingerprint
