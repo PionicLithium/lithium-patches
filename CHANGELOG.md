@@ -1,3 +1,13 @@
+## [1.2.0](https://github.com/PionicLithium/lithium-patches/compare/v1.1.4...v1.2.0) (2026-12-10)
+
+### Features
+
+* **meteofrance:** add Fix EventStoreConfig patch ([6bac527](https://github.com/PionicLithium/lithium-patches/commit/6bac52782f7d84a199a0b9c4e6e6cf4ec1db23e39c96306d1a21fabf20ce8477))
+
+### Bug Fixes
+
+* **meteofrance:** update FixEventStoreConfig Dexlib2 namespace ([640a7bb](https://github.com/PionicLithium/lithium-patches/commit/640a7bb74b667272c475698eb188b5f73d7062622c2a3e4d3e13e653a198f5d2))
+
 ## [1.1.4](https://github.com/PionicLithium/lithium-patches/compare/v1.1.3...v1.1.4) (2026-12-10)
 
 ### Bug Fixes
