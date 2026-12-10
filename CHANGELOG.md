@@ -1,3 +1,9 @@
+## [1.3.0](https://github.com/PionicLithium/lithium-patches/compare/v1.2.0...v1.3.0) (2026-12-10)
+
+### Features
+
+* **meteofrance:** add Fix Météo-France CCT destination initialization patch ([a04081f](https://github.com/PionicLithium/lithium-patches/commit/a04081f69d18ed6c2fa35ae6dafc3e803f808de169644d520c57aa32f9a94920))
+
 ## [1.2.0](https://github.com/PionicLithium/lithium-patches/compare/v1.1.4...v1.2.0) (2026-12-10)
 
 ### Features
