@@ -1,3 +1,10 @@
+## [1.1.4](https://github.com/PionicLithium/lithium-patches/compare/v1.1.3...v1.1.4) (2026-12-10)
+
+### Bug Fixes
+
+* **meteofrance:** correct pairip extension ([a6d66fe](https://github.com/PionicLithium/lithium-patches/commit/a6d66fe57cfff449e32e38a4bdee5fa0b0af27b184d5e8fad9594564b04d2956))
+* **meteofrance:** correct pairip extension ([5e1ae4c](https://github.com/PionicLithium/lithium-patches/commit/5e1ae4c0e24d6ecd33df5e8a80fa089c6bad7a9e8911eb232336eb59e3c568e0))
+
 ## [1.1.3](https://github.com/PionicLithium/lithium-patches/compare/v1.1.2...v1.1.3) (2026-12-09)
 
 ### Bug Fixes
