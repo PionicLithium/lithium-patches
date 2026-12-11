@@ -1,3 +1,9 @@
+## [1.5.0](https://github.com/PionicLithium/lithium-patches/compare/v1.4.0...v1.5.0) (2026-12-11)
+
+### Features
+
+* **meteofrance:** add Fix MainActivity lifecycle ([745dab0](https://github.com/PionicLithium/lithium-patches/commit/745dab0ab106fe6d61dfbf4398d6916ab9c01609ee79bfdb46097f111fc228b0))
+
 ## [1.4.0](https://github.com/PionicLithium/lithium-patches/compare/v1.3.0...v1.4.0) (2026-12-11)
 
 ### Features
